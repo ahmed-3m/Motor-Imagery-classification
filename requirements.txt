@@ -1,0 +1,12 @@
+# Packages imported by the notebooks.
+# The original 2023 versions were not recorded, so nothing is pinned.
+jupyter
+matplotlib
+mne
+numpy
+pandas
+PyWavelets
+scikit-learn
+scipy
+seaborn
+tensorflow

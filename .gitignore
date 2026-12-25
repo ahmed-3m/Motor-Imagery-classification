@@ -1,0 +1,10 @@
+# EEG recordings are downloaded from PhysioNet, not stored here
+data/
+*.edf
+*.edf.event
+
+# Python and Jupyter
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
