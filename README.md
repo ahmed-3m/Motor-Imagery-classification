@@ -116,6 +116,11 @@ have not been run again with newer versions.
   BCI2000: A General-Purpose Brain-Computer Interface (BCI) System. *IEEE Transactions on
   Biomedical Engineering*, 51(6), 1034–1043.
 
+## Licence
+
+The code is available under the [MIT licence](LICENSE). The dataset has its own licence, linked
+above.
+
 ## Author
 
 Ahmed Mohammed · [ahmed-3m.github.io](https://ahmed-3m.github.io)
