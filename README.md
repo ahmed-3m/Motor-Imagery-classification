@@ -41,16 +41,17 @@ are balanced, so guessing gives about 50%.
   applies `argmax` to a single output.
 
 The [internship report](https://ahmed-3m.github.io/Motor%20Imagery%20classification%20Based%20Brain%20Computer.pdf)
-was written with D. Narain Ponraj and Subathra. Some values in its tables differ from the ones here. For
-example, it gives 83.5% for the Bi-LSTM on task 1, while the saved notebook output shows
-82.1%.
+was written with D. Narain Ponraj and Subathra. Some values in its tables
+differ from the ones here. For example, it gives 83.5% for the Bi-LSTM on task 1, while the
+saved notebook output shows 82.1%.
 
 ## Method
 
 1. Load up to 105 recordings per run and resample them from 160 Hz to 128 Hz. Task 1 also
    applies an average reference.
 2. Cut one window per cue from all 64 channels: 0.1 to 1.5 s after the cue in task 1, and
-   0.5 s before to 0.5 s after it in tasks 2 to 4.
+   0.5 s before to 0.5 s after it in tasks 2 to 4. Task 4 also subtracts the mean of the
+   0.5 s before the cue (baseline correction).
 3. Drop a few windows so that both classes have the same size, which leaves about 4,500 to
    4,700 windows per task.
 4. Scale every time point by its largest absolute value across the channels, then map the
@@ -97,6 +98,10 @@ The code needs small changes before it runs on another computer:
   skip it.
 - **Tasks 1 and 4** import `LPT` from a module that is not in this repository. Nothing uses
   it, so delete that line.
+- **Task 1** uses `Adam` before the cell that imports it. Add
+  `from tensorflow.keras.optimizers import Adam` to the first code cell.
+- **Task 4** has a cell that only shows `modified_data.shape`. That variable no longer
+  exists, so skip the cell.
 
 The original package versions were not recorded. Three of the notebooks list Python 3.8. They
 have not been run again with newer versions.
